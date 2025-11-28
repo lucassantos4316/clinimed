@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinimed - Sistema de Agendamento Online</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ============ HEADER ============ -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>🏥 Clinimed</h1>
+                <p>Sistema de Agendamento Online</p>
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="#" onclick="showSection('home')">Início</a></li>
+                    <li><a href="#" onclick="showSection('agendamento')">Agendar</a></li>
+                    <li><a href="#" onclick="showSection('meus-agendamentos')">Meus Agendamentos</a></li>
+                    <li><a href="#" onclick="showSection('contato')">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main class="main-content">
+        <!-- HOME SECTION -->
+        <section id="home" class="section active">
+            <div class="container">
+                <div class="hero">
+                    <h2>Bem-vindo ao Clinimed</h2>
+                    <p>Agende suas consultas e exames de forma rápida e fácil</p>
+                    <button class="btn btn-primary" onclick="showSection('agendamento')">
+                        Começar Agendamento
+                    </button>
+                </div>
+
+                <div class="features">
+                    <div class="feature-card">
+                        <h3>📅 Agendamento Fácil</h3>
+                        <p>Escolha data, hora e profissional com alguns cliques</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>👨‍⚕️ Profissionais Qualificados</h3>
+                        <p>Médicos e especialistas de excelência</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>⏰ Atendimento Rápido</h3>
+                        <p>Confirmação imediata do seu agendamento</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🔒 Segurança</h3>
+                        <p>Seus dados são protegidos e confidenciais</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AGENDAMENTO SECTION -->
+        <section id="agendamento" class="section">
+            <div class="container">
+                <h2>Agendar Consulta ou Exame</h2>
+
+                <!-- Step 1: Tipo de Serviço -->
+                <div id="step1" class="step active">
+                    <h3>Passo 1: Escolha o Tipo de Serviço</h3>
+                    <div class="service-options">
+                        <button class="service-btn" onclick="selectService('consulta')">
+                            <span>👨‍⚕️</span>
+                            <span>Consulta Médica</span>
+                        </button>
+                        <button class="service-btn" onclick="selectService('exame')">
+                            <span>🧪</span>
+                            <span>Exame</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Especialidade/Tipo de Exame -->
+                <div id="step2" class="step">
+                    <h3 id="step2-title">Passo 2: Escolha a Especialidade</h3>
+                    <div id="step2-options" class="options-grid"></div>
+                    <button class="btn btn-secondary" onclick="goBack(1)">← Voltar</button>
+                </div>
+
+                <!-- Step 3: Profissional/Unidade -->
+                <div id="step3" class="step">
+                    <h3 id="step3-title">Passo 3: Escolha o Profissional</h3>
+                    <div id="step3-options" class="options-grid"></div>
+                    <button class="btn btn-secondary" onclick="goBack(2)">← Voltar</button>
+                </div>
+
+                <!-- Step 4: Data e Hora -->
+                <div id="step4" class="step">
+                    <h3>Passo 4: Escolha Data e Hora</h3>
+                    <div class="calendar-container">
+                        <div class="calendar">
+                            <div class="calendar-header">
+                                <button onclick="previousMonth()">←</button>
+                                <h4 id="monthYear"></h4>
+                                <button onclick="nextMonth()">→</button>
+                            </div>
+                            <div id="calendar-grid" class="calendar-grid"></div>
+                        </div>
+                        <div id="time-slots" class="time-slots"></div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="goBack(3)">← Voltar</button>
+                </div>
+
+                <!-- Step 5: Dados do Paciente -->
+                <div id="step5" class="step">
+                    <h3>Passo 5: Confirme seus Dados</h3>
+                    <form id="agendamento-form" onsubmit="confirmarAgendamento(event)">
+                        <div class="form-group">
+                            <label for="nome">Nome Completo *</label>
+                            <input type="text" id="nome" required placeholder="Digite seu nome completo">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cpf">CPF *</label>
+                            <input type="text" id="cpf" required placeholder="000.000.000-00" maxlength="14">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefone">Telefone *</label>
+                            <input type="tel" id="telefone" required placeholder="(11) 99999-9999">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" required placeholder="seu@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="observacoes">Observações</label>
+                            <textarea id="observacoes" placeholder="Descreva qualquer informação importante"></textarea>
+                        </div>
+
+                        <div id="resumo-agendamento" class="resumo"></div>
+
+                        <button type="submit" class="btn btn-success">✓ Confirmar Agendamento</button>
+                        <button type="button" class="btn btn-secondary" onclick="goBack(4)">← Voltar</button>
+                    </form>
+                </div>
+
+                <!-- Mensagem de Sucesso -->
+                <div id="success-message" class="success-message" style="display: none;">
+                    <h3>✓ Agendamento Confirmado!</h3>
+                    <p>Seu protocolo: <strong id="protocolo"></strong></p>
+                    <p>Você receberá uma confirmação por email e SMS.</p>
+                    <button class="btn btn-primary" onclick="voltarHome()">Voltar ao Início</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MEUS AGENDAMENTOS SECTION -->
+        <section id="meus-agendamentos" class="section">
+            <div class="container">
+                <h2>Meus Agendamentos</h2>
+                <div id="agendamentos-list" class="agendamentos-list"></div>
+            </div>
+        </section>
+
+        <!-- CONTATO SECTION -->
+        <section id="contato" class="section">
+            <div class="container">
+                <h2>Entre em Contato</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h3>📞 Telefone</h3>
+                        <p>(11) 3000-0000</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>📧 Email</h3>
+                        <p>contato@clinimed.com.br</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>📍 Endereço</h3>
+                        <p>Rua da Saúde, 123 - São Paulo, SP</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>⏰ Horário</h3>
+                        <p>Seg-Sex: 8h às 18h<br>Sábado: 8h às 12h</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Clinimed - Sistema de Agendamento Online. Todos os direitos reservados.</p>
+            <p>
+                <a href="#">Política de Privacidade</a> | 
+                <a href="#">Termos de Uso</a> | 
+                <a href="#">Cookies</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ============ SCRIPTS ============ -->
+    <script src="js/dados.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
